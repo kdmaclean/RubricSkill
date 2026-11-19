@@ -65,35 +65,16 @@ Once a session is running, you can use these commands at any point:
 
 ### Install as a plugin (recommended)
 
-This repository is a Claude Code plugin. To try it in a single session without installing:
+This repository is a Claude Code plugin. Once it is listed in the Claude plugin directory, install it from there in Claude Code, Cowork, or claude.ai.
 
-```bash
-git clone https://github.com/kdmaclean/RubricSkill.git /tmp/RubricSkill
-claude --plugin-dir /tmp/RubricSkill
-```
+### Install as a standalone skill
 
-### Install as a standalone skill (personal scope)
+1. Download this repository from GitHub (**Code → Download ZIP**) and unzip it.
+2. Copy the `skills/rubric-builder` folder into one of these locations:
+   - `~/.claude/skills/rubric-builder` to make it available in every Claude Code session (personal scope), or
+   - `.claude/skills/rubric-builder` inside a project folder to make it available only in sessions started from that project.
 
-Copy the skill folder into your Claude Code skills directory:
-
-```bash
-git clone https://github.com/kdmaclean/RubricSkill.git /tmp/RubricSkill
-cp -r /tmp/RubricSkill/skills/rubric-builder ~/.claude/skills/rubric-builder
-```
-
-The skill is now available in every Claude Code session. Start a session and ask it to build a rubric — it triggers automatically on phrases like "make a rubric," "rubric for my assignment," or "grading criteria."
-
-### Install as a standalone skill (single project)
-
-Copy the skill folder into the project's `.claude/skills/` directory:
-
-```bash
-cd /path/to/your/project
-git clone https://github.com/kdmaclean/RubricSkill.git /tmp/RubricSkill
-cp -r /tmp/RubricSkill/skills/rubric-builder .claude/skills/rubric-builder
-```
-
-The skill will be available only in sessions started from that project folder.
+The skill contains only markdown files; nothing needs to be built or run. Start a session and ask it to build a rubric — it triggers automatically on phrases like "make a rubric," "rubric for my assignment," or "grading criteria."
 
 ## Data Handling
 
