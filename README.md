@@ -63,45 +63,62 @@ Once a session is running, you can use these commands at any point:
 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed and authenticated
 
-### Install for all projects (personal scope)
+### Install as a plugin (recommended)
 
-Clone the repository and copy the skill subfolder into your Claude Code skills directory:
+This repository is a Claude Code plugin. To try it in a single session without installing:
 
 ```bash
 git clone https://github.com/kdmaclean/RubricSkill.git /tmp/RubricSkill
-cp -r /tmp/RubricSkill/rubric-builder-skill ~/.claude/skills/rubric-builder
+claude --plugin-dir /tmp/RubricSkill
+```
+
+### Install as a standalone skill (personal scope)
+
+Copy the skill folder into your Claude Code skills directory:
+
+```bash
+git clone https://github.com/kdmaclean/RubricSkill.git /tmp/RubricSkill
+cp -r /tmp/RubricSkill/skills/rubric-builder ~/.claude/skills/rubric-builder
 ```
 
 The skill is now available in every Claude Code session. Start a session and ask it to build a rubric — it triggers automatically on phrases like "make a rubric," "rubric for my assignment," or "grading criteria."
 
-### Install for a single project
+### Install as a standalone skill (single project)
 
-Clone the repository and copy the skill subfolder into the project's `.claude/skills/` directory:
+Copy the skill folder into the project's `.claude/skills/` directory:
 
 ```bash
 cd /path/to/your/project
 git clone https://github.com/kdmaclean/RubricSkill.git /tmp/RubricSkill
-cp -r /tmp/RubricSkill/rubric-builder-skill .claude/skills/rubric-builder
+cp -r /tmp/RubricSkill/skills/rubric-builder .claude/skills/rubric-builder
 ```
 
 The skill will be available only in sessions started from that project folder.
 
+## Data Handling
+
+This plugin contains only instructions and markdown templates. It runs no scripts, makes no network requests, and connects to no external services. It reads files you provide (assignments, rubrics, student work) and writes rubric, report, and session-notes files to your working folder. Anonymize student work before sharing it.
+
 ## File Structure
 
-### Skill files (what you install)
+### Plugin files (what you install)
 
 ```
-rubric-builder-skill/
-  SKILL.md                          ← Skill definition
-  references/
-    rubric-design-principles.md     ← Best practices applied during drafting
-    rubric-formats.md               ← Format options and table structures
-    calibration-protocol.md         ← Procedure for calibrating against student work
-  templates/
-    analytic-template.md            ← Analytic rubric table structure
-    holistic-template.md            ← Holistic rubric table structure
-    calibration-report-template.md  ← Diagnostic report format
-    session-notes-template.md       ← Session state tracking
+.claude-plugin/
+  plugin.json                       ← Plugin manifest
+skills/
+  rubric-builder/
+    SKILL.md                        ← Skill definition
+    references/
+      rubric-design-principles.md   ← Best practices applied during drafting
+      rubric-formats.md             ← Format options and table structures
+      calibration-protocol.md       ← Procedure for calibrating against student work
+    templates/
+      analytic-template.md          ← Analytic rubric table structure
+      holistic-template.md          ← Holistic rubric table structure
+      calibration-report-template.md← Diagnostic report format
+      session-notes-template.md     ← Session state tracking
+LICENSE                             ← MIT
 ```
 
 ### Working files (created during a session)
@@ -124,4 +141,4 @@ The skill enforces rubric design best practices drawn from assessment literature
 - Weight criteria to reflect instructional priorities
 - Make the top level achievable, not aspirational
 
-See `rubric-builder-skill/references/rubric-design-principles.md` for the full list.
+See `skills/rubric-builder/references/rubric-design-principles.md` for the full list.

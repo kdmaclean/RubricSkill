@@ -1,0 +1,13 @@
+{
+  "name": "rubric-builder",
+  "displayName": "Rubric Builder",
+  "version": "1.0.0",
+  "description": "A structured collaborator for faculty to build academic rubrics and calibrate them against real student work.",
+  "author": {
+    "name": "Tiffany Bayley and Kyle D. S. Maclean"
+  },
+  "homepage": "https://github.com/kdmaclean/RubricSkill",
+  "repository": "https://github.com/kdmaclean/RubricSkill",
+  "license": "MIT",
+  "keywords": ["education", "rubric", "assessment", "grading", "calibration", "teaching"]
+}
