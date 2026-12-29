@@ -60,9 +60,9 @@ After working through all responses, compile findings across all four categories
 
 ## Report Format
 
-Save as `calibration_report.md`. Copy `templates/calibration-report-template.md` and fill it in — it carries the exact section structure (Summary, Criteria Coverage, Ambiguity Flags, Scoring Pile-Ups, Missing Dimensions, Recommended Revisions). The "What You're Looking For" section above explains what goes in each.
+Save as a markdown file named `calibration_report`. Copy the calibration report template from the skill's `templates` folder and fill it in — it carries the exact section structure (Summary, Criteria Coverage, Ambiguity Flags, Scoring Pile-Ups, Missing Dimensions, Recommended Revisions). The "What You're Looking For" section above explains what goes in each.
 
-For repeated calibration cycles, also save a versioned copy such as `calibration_report_v1.md`, `calibration_report_v2.md`, etc. `calibration_report.md` should always contain the latest report.
+For repeated calibration cycles, also save a versioned copy such as `calibration_report_v1`, `calibration_report_v2`, and so on. The `calibration_report` file should always contain the latest report.
 
 ---
 
@@ -73,7 +73,7 @@ Present the report to the faculty member and ask:
 
 Let them lead — they may decide some findings aren't worth acting on. That's fine. Your job is to surface the issues, not to insist on fixing all of them.
 
-After revisions, note in `session_notes.md` which calibration findings were addressed and which were intentionally left alone.
+After revisions, note in `session_notes` which calibration findings were addressed and which were intentionally left alone.
 
 If revisions were substantial or major findings remain unresolved, offer to rerun calibration. Stop when remaining tradeoffs are intentional, major rubric issues have been addressed, and the faculty member is satisfied; do not present calibration as proof that the rubric is perfect.
 

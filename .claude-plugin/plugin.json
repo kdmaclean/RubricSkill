@@ -1,7 +1,7 @@
 {
   "name": "rubric-builder",
   "displayName": "Rubric Builder",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A structured collaborator for faculty to build academic rubrics and calibrate them against real student work.",
   "author": {
     "name": "Tiffany Bayley and Kyle D. S. Maclean"

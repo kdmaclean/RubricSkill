@@ -2,7 +2,7 @@
 
 **Authors:** Tiffany Bayley and Kyle D. S. Maclean
 
-A [Claude Code](https://docs.anthropic.com/en/docs/claude-code) skill for designing, drafting, and calibrating academic rubrics.
+A Claude skill for designing, drafting, and calibrating academic rubrics.
 
 ## Why This Exists
 
@@ -39,11 +39,11 @@ It supports **Analytic** and **Holistic** rubric formats and recommends the best
 
 > "I'm not sure whether to use an analytic or holistic rubric for peer review in my seminar."
 
-## In-Session Commands
+## In-Session Requests
 
-Once a session is running, you can use these commands at any point:
+Once a session is running, you can use these phrases at any point:
 
-| Command             | What it does                                                   |
+| Phrase              | What it does                                                   |
 | ------------------- | -------------------------------------------------------------- |
 | `show rubric`       | Display the current rubric                                     |
 | `show changes`      | Describe what changed since the last version                   |
@@ -54,62 +54,34 @@ Once a session is running, you can use these commands at any point:
 | `show report`       | Display the latest calibration report                          |
 | `revise rubric`     | Return to revising the current rubric                          |
 | `save checkpoint`   | Save the current rubric to file                                |
-| `export`            | Produce a clean final version                                  |
+| `export rubric`     | Produce a clean final version                                  |
 | `start over`        | Reset (with confirmation)                                      |
 
-## Installation
+## Getting Started
 
-### Prerequisites
-
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed and authenticated
-
-### Install as a plugin (recommended)
-
-This repository is a Claude Code plugin. Once it is listed in the Claude plugin directory, install it from there in Claude Code, Cowork, or claude.ai.
-
-### Install as a standalone skill
-
-1. Download this repository from GitHub (**Code → Download ZIP**) and unzip it.
-2. Copy the `skills/rubric-builder` folder into one of these locations:
-   - `~/.claude/skills/rubric-builder` to make it available in every Claude Code session (personal scope), or
-   - `.claude/skills/rubric-builder` inside a project folder to make it available only in sessions started from that project.
-
-The skill contains only markdown files; nothing needs to be built or run. Start a session and ask it to build a rubric — it triggers automatically on phrases like "make a rubric," "rubric for my assignment," or "grading criteria."
+Open a conversation with the plugin turned on and ask for a rubric. The skill responds to phrases like "make a rubric," "rubric for my assignment," or "grading criteria."
 
 ## Data Handling
 
-This plugin contains only instructions and markdown templates. It runs no scripts, makes no network requests, and connects to no external services. It reads files you provide (assignments, rubrics, student work) and writes rubric, report, and session-notes files to your working folder. Anonymize student work before sharing it.
+This plugin contains only written instructions and rubric templates. It has no code and connects to no outside services. It reads files you provide (assignments, rubrics, student work) and writes rubric, report, and session-notes files to your working folder. Anonymize student work before sharing it.
 
-## File Structure
+## What's Included
 
-### Plugin files (what you install)
+- **Skill instructions** — how to build, revise, and calibrate a rubric
+- **Reference guides** — rubric design principles, rubric formats, and the calibration protocol
+- **Templates** — analytic rubric, holistic rubric, calibration report, and session notes
 
-```
-.claude-plugin/
-  plugin.json                       ← Plugin manifest
-skills/
-  rubric-builder/
-    SKILL.md                        ← Skill definition
-    references/
-      rubric-design-principles.md   ← Best practices applied during drafting
-      rubric-formats.md             ← Format options and table structures
-      calibration-protocol.md       ← Procedure for calibrating against student work
-    templates/
-      analytic-template.md          ← Analytic rubric table structure
-      holistic-template.md          ← Holistic rubric table structure
-      calibration-report-template.md← Diagnostic report format
-      session-notes-template.md     ← Session state tracking
-LICENSE                             ← MIT
-```
+## Files Created During a Session
 
-### Working files (created during a session)
+All of these are markdown files saved in your working folder.
 
-```
-rubric_current.md        ← Always the latest rubric
-rubric_v1.md, v2.md...   ← Version history
-calibration_report.md    ← Diagnostic report from calibration
-session_notes.md         ← Tracks current feature, context, and decisions
-```
+| File                    | Contents                                             |
+| ----------------------- | ---------------------------------------------------- |
+| `rubric_current`        | Always the latest rubric                             |
+| `rubric_v1`, `rubric_v2` | Version history                                     |
+| `calibration_report`    | Diagnostic report from calibration                   |
+| `rubric_final`          | Clean final version                                  |
+| `session_notes`         | Tracks current feature, context, and decisions       |
 
 ## Design Principles
 
@@ -122,4 +94,4 @@ The skill enforces rubric design best practices drawn from assessment literature
 - Weight criteria to reflect instructional priorities
 - Make the top level achievable, not aspirational
 
-See `skills/rubric-builder/references/rubric-design-principles.md` for the full list.
+The full list is in the skill's rubric design principles guide.

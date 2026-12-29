@@ -29,7 +29,7 @@ When presenting options to faculty, describe the tradeoffs — don't just list n
 
 **When to recommend:** Essay assignments, lab reports, presentations, projects — anything with multiple independently assessable dimensions.
 
-**Table structure:** `templates/analytic-template.md`
+**Table structure:** the analytic template in the skill's `templates` folder
 
 ---
 
@@ -48,7 +48,7 @@ When presenting options to faculty, describe the tradeoffs — don't just list n
 
 **When to recommend:** Short-answer exam questions, participation grades, quick diagnostic assignments.
 
-**Table structure:** `templates/holistic-template.md`
+**Table structure:** the holistic template in the skill's `templates` folder
 
 ---
 
